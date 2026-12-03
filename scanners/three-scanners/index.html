@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="report-version" content="three-scanners-2026-12-02-4538ade7a9a0">
+<meta name="report-version" content="three-scanners-2026-12-02-4538ade7a9a0-r2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Three Scanners Digest</title>
@@ -242,7 +242,7 @@ const dk = Object.values(S).filter(s=>s.delivery);
 $('#notes').innerHTML = `
  <div class="note"><div class="t">Overlap</div>${ovl.length?ovl.map(s=>`<b>${s.symbol}</b> sits in ${s.sources.map(k=>SRC[k].n).join(' and ')}`).join('; ')+'.':'No name appears in more than one scanner.'} The shortlist interleaves source ranks Chartink, V5, delivery, so its order is presentation, not a combined score.</div>
  <div class="note"><div class="t">Chartink live, 3 Dec</div>The 3 Dec intraday scan returned <b>${M.chartink_live_dec3.join(', ')||'none'}</b> while the session was in progress. The counts use completed sessions through 2 Dec.</div>
- <div class="note"><div class="t">Data caveats</div>${staleQ.length?`<b>${staleQ.map(s=>s.symbol).join(', ')}</b> have not filed Q2FY27 in the local tables, so they show ${staleQ[0].f.q.label}. `:''}V5 and delivery show the close on each signal day separately from the 2 Dec close. ${dk.filter(s=>s.delivery.regime==='STALE_REGIME_DATA').length} of ${dk.length} delivery rows carry the scanner's STALE_REGIME_DATA flag.</div>`;
+ <div class="note"><div class="t">Data caveats</div>${staleQ.length?`<b>${staleQ.map(s=>s.symbol).join(', ')}</b> have not filed Q2FY27 in the local tables, so they show ${staleQ[0].f.q.label}. `:''}V5 and delivery show the close on each signal day separately from the 2 Dec close. ${dk.filter(s=>s.delivery.regime==='STALE_REGIME_DATA').length} of ${dk.length} delivery rows carry the scanner's STALE_REGIME_DATA flag. Four delivery names use 177 to 238 prior observations for the signal baseline.</div>`;
 
 /* ---------- pulse ---------- */
 function drawScatter(){
@@ -293,7 +293,7 @@ const baseCols=[
   {k:'sym',h:'Stock',l:1,v:s=>s.symbol,r:s=>`<span class="sym">${s.symbol}</span><span class="ind">${s.f.industry||s.f.sector||''}</span>`},
   {k:'src',h:'Scanner',l:1,v:s=>s.sources.join(),r:s=>chips(s)},
   {k:'sig',h:'Signal',v:s=>sigDates(s).at(-1),r:s=>{const d=sigDates(s);return d.map(fmtD).join(', ')}},
-  {k:'close',h:'Close 2 Dec',v:s=>s.close,r:s=>`₹${inr(s.close,s.close<100?2:1)}<span class="sub ${cls(s.chg)}">${pct(s.chg,2)}</span>`},
+  {k:'close',h:'Close 2 Dec',v:s=>s.close,r:s=>`₹${inr(s.close,2)}<span class="sub ${cls(s.chg)}">${pct(s.chg,2)}</span>`},
   {k:'mcap',h:'Mcap ₹cr',v:s=>s.f.mcap,r:s=>inr(s.f.mcap)},
   {k:'pe',h:'PE',v:s=>s.f.pe,r:s=>s.f.pe==null?'<span class="mu">—</span>':s.f.pe.toFixed(1)+'×'},
   {k:'q',h:'Qtr',v:s=>s.f.q?.end,r:s=>s.f.q?`<span class="tag" ${s.f.q.stale?'style="color:var(--dl)"':''}>${s.f.q.label}</span>`:'—'},
@@ -304,8 +304,8 @@ const baseCols=[
 ];
 const extraCols={
   chartink:[{k:'d21',h:'vs EMA21',v:s=>s.chartink?.dist21,r:s=>pct(s.chartink?.dist21,1)},{k:'d50',h:'vs EMA50',v:s=>s.chartink?.dist50,r:s=>pct(s.chartink?.dist50,1)}],
-  v5:[{k:'score',h:'Score',v:s=>s.v5?.score,r:s=>s.v5?.score?.toFixed(1)??'—'},{k:'m121',h:'12-1 mom',v:s=>s.v5?.mom121,r:s=>pct(s.v5?.mom121,0)},{k:'h52',h:'vs 52w high',v:s=>s.v5?.dist52wh,r:s=>pct(s.v5?.dist52wh,1)},{k:'sc',h:'Signal close',v:s=>s.v5?.sig_close,r:s=>s.v5?`₹${inr(s.v5.sig_close,1)}<span class="sub">${fmtD(s.v5.sig_date)}</span>`:'—'}],
-  delivery:[{k:'tier',h:'Tier',v:s=>s.delivery?.queue_tier,r:s=>s.delivery?`<span class="tag" ${s.delivery.queue_tier==='PRIORITY'?'style="color:var(--dl)"':''}>${s.delivery.queue_tier}</span>`:'—'},{k:'dp',h:'Delivery %',v:s=>s.delivery?.delivery_pct,r:s=>s.delivery?`${s.delivery.delivery_pct.toFixed(1)}%<span class="sub">1Y med ${s.delivery.delivery_median_1y?.toFixed(1)??'—'}%</span>`:'—'},{k:'qc',h:'Breaches',v:s=>s.delivery?.q_count,r:s=>s.delivery?.q_count??'—'},{k:'pe5',h:'5Y PE',v:s=>s.delivery?.pe5,r:s=>s.delivery?.pe5!=null?s.delivery.pe5.toFixed(1)+'×':'—'},{k:'dsc',h:'Signal close',v:s=>s.delivery?.sig_close,r:s=>s.delivery?`₹${inr(s.delivery.sig_close,1)}<span class="sub">${fmtD(s.delivery.signal_date)}</span>`:'—'}],
+  v5:[{k:'score',h:'Score',v:s=>s.v5?.score,r:s=>s.v5?.score?.toFixed(1)??'—'},{k:'m121',h:'12-1 mom',v:s=>s.v5?.mom121,r:s=>pct(s.v5?.mom121,0)},{k:'h52',h:'vs 52w high',v:s=>s.v5?.dist52wh,r:s=>pct(s.v5?.dist52wh,1)},{k:'sc',h:'Signal close',v:s=>s.v5?.sig_close,r:s=>s.v5?`₹${inr(s.v5.sig_close,2)}<span class="sub">${fmtD(s.v5.sig_date)}</span>`:'—'}],
+  delivery:[{k:'tier',h:'Tier',v:s=>s.delivery?.queue_tier,r:s=>s.delivery?`<span class="tag" ${s.delivery.queue_tier==='PRIORITY'?'style="color:var(--dl)"':''}>${s.delivery.queue_tier}</span>`:'—'},{k:'dp',h:'Delivery %',v:s=>s.delivery?.delivery_pct,r:s=>s.delivery?`${s.delivery.delivery_pct.toFixed(1)}%<span class="sub">1Y med ${s.delivery.delivery_median_1y?.toFixed(1)??'—'}%</span>`:'—'},{k:'qc',h:'Breaches',v:s=>s.delivery?.q_count,r:s=>s.delivery?.q_count??'—'},{k:'pe5',h:'5Y PE',v:s=>s.delivery?.pe5,r:s=>s.delivery?.pe5!=null?s.delivery.pe5.toFixed(1)+'×':'—'},{k:'dsc',h:'Signal close',v:s=>s.delivery?.sig_close,r:s=>s.delivery?`₹${inr(s.delivery.sig_close,2)}<span class="sub">${fmtD(s.delivery.signal_date)}</span>`:'—'}],
 };
 function cols(){ return [...baseCols, ...(extraCols[view]||[])]; }
 function renderTabs(){
@@ -333,12 +333,12 @@ function cardHTML(s){
   const q=s.f.q, p=patText(q), d=opmDelta(q);
   const lines=[];
   if(s.chartink) lines.push(['Chartink',`#${s.chartink.rank} · ${s.chartink.dates.map(fmtD).join(', ')} · ${pct(s.chartink.dist21,1)} vs EMA21`]);
-  if(s.v5) lines.push(['V5',`#${s.v5.rank} · score ${s.v5.score?.toFixed(1)} · 12-1 ${pct(s.v5.mom121,0)} · ${fmtD(s.v5.sig_date)} close ₹${inr(s.v5.sig_close,1)}`]);
-  if(s.delivery){const D=s.delivery; lines.push(['Delivery',`#${D.rank} · ${D.queue_tier} · ${D.delivery_pct.toFixed(1)}% vs 1Y med ${D.delivery_median_1y?.toFixed(1)??'—'}% · ${D.q_count} breaches`]); lines.push(['Delivered shares', `7-session average ${inr(D.deliverable_qty)} vs 1Y average ${inr(D.qty_avg_1y)}`]); lines.push(['Signal',`${fmtD(D.signal_date)} close ₹${inr(D.sig_close,1)}${D.pe5!=null?' · 5Y PE '+D.pe5.toFixed(1)+'×':''}`]);}
-  const strip = s.delivery&&s.delivery.bars.length ? `<div class="qlab" style="margin-top:8px"><span>Delivery %, 7 sessions</span><span>Orange marks a breach</span></div><div class="dstrip">${(()=>{const mx=Math.max(...s.delivery.bars.map(b=>b.v),1);return s.delivery.bars.map(b=>`<div class="${b.b?'b':''}" style="height:${Math.max(3,b.v/mx*20)}px" title="${b.d}: ${b.v.toFixed(1)}%"></div>`).join('')})()}</div>`:'';
+  if(s.v5) lines.push(['V5',`#${s.v5.rank} · score ${s.v5.score?.toFixed(1)} · 12-1 ${pct(s.v5.mom121,0)} · ${fmtD(s.v5.sig_date)} close ₹${inr(s.v5.sig_close,2)}`]);
+  if(s.delivery){const D=s.delivery; lines.push(['Delivery',`#${D.rank} · ${D.queue_tier} · ${D.delivery_pct.toFixed(1)}% vs 1Y med ${D.delivery_median_1y?.toFixed(1)??'—'}% · ${D.q_count} signal-window breaches`]); lines.push(['Delivered shares', `7-session average ${inr(D.deliverable_qty)} vs 1Y average ${inr(D.qty_avg_1y)}`]); lines.push(['Signal',`${fmtD(D.signal_date)} close ₹${inr(D.sig_close,2)}${D.pe5!=null?' · 5Y PE '+D.pe5.toFixed(1)+'×':''}`]);}
+  const strip = s.delivery&&s.delivery.bars.length ? `<div class="qlab" style="margin-top:8px"><span>Delivery %, through 2 Dec</span><span>Orange marks a breach</span></div><div class="dstrip">${(()=>{const mx=Math.max(...s.delivery.bars.map(b=>b.v),1);return s.delivery.bars.map(b=>`<div class="${b.b?'b':''}" style="height:${Math.max(3,b.v/mx*20)}px" title="${b.d}: ${b.v.toFixed(1)}%"></div>`).join('')})()}</div>`:'';
   return `<div class="card" id="stock-${s.symbol}" data-src="${s.sources.join(' ')}">
    <div class="ctop"><div><div class="ctitle">${s.symbol}</div><div class="cmeta">${s.f.industry||s.f.sector||'—'}${s.f.mcap?` · ₹${inr(s.f.mcap)} cr`:''}</div><div class="cchips">${chips(s)}</div></div>
-   <div class="cprice"><div class="p">₹${inr(s.close,s.close<100?2:1)}</div><div class="d"><span class="${cls(s.chg)}">${pct(s.chg,2)}</span> · close ${fmtD(s.price_date)}</div><div class="d">${s.from52h!=null?pct(s.from52h,1)+' vs 52w high':''}</div></div></div>
+   <div class="cprice"><div class="p">₹${inr(s.close,2)}</div><div class="d"><span class="${cls(s.chg)}">${pct(s.chg,2)}</span> · close ${fmtD(s.price_date)}</div><div class="d">${s.from52h!=null?pct(s.from52h,1)+' vs 52w high':''}</div></div></div>
    <div class="legend-mini"><span><i style="background:var(--e21)"></i>EMA 21</span><span><i style="background:var(--e50)"></i>EMA 50</span><span>Volume below</span></div>
    <div class="chart" id="chart-${s.symbol}" data-chart-state="pending"></div>
    <div class="vol" id="vol-${s.symbol}"></div>
