@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Outlook 2027: what seven research houses say</title>
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0f1012; --surface-1:#191919; --surface-2:#202124; --line:#2c2e33; --grid:#2a2a2a;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --text-muted:#757575;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
+  --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d;
+  --neutral-mid:#383838;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:15px/1.6 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--s1);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;max-width:1280px;margin:0 auto;padding:0 28px}
+nav.toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:36px 0 24px;border-right:1px solid var(--line)}
+nav.toc .brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:18px}
+nav.toc a{display:block;color:var(--text-secondary);padding:5px 12px 5px 0;font-size:13.5px;border-left:2px solid transparent;padding-left:10px}
+nav.toc a:hover{color:var(--text-primary);text-decoration:none}
+nav.toc a.active{color:var(--text-primary);border-left-color:var(--s1)}
+main{padding:44px 0 90px;min-width:0}
+header.hero{padding:8px 0 30px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--s1);font-weight:600}
+h1{font-size:40px;line-height:1.15;margin:10px 0 14px;font-weight:700;letter-spacing:-.02em}
+h1 span{color:var(--text-secondary);font-weight:500}
+.lede{font-size:18px;color:#d6d6d6;max-width:860px}
+.meta{font-size:13px;color:var(--text-secondary);margin-top:14px}
+section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+h2 .num{color:var(--text-muted);font-weight:500;margin-right:10px;font-size:20px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:8px 0 12px;color:#dcdcdc;max-width:880px}
+.sub{color:var(--text-secondary);margin-top:0;max-width:880px}
+ul{margin:6px 0 14px;padding-left:20px;max-width:880px} li{margin:5px 0;color:#dcdcdc}
+b,strong{color:var(--text-primary)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0 6px}
+.tile{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.tile .l{font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.06em}
+.tile .v{font-size:28px;font-weight:700;margin:4px 0 2px;letter-spacing:-.01em}
+.tile .n{font-size:12.5px;color:var(--text-secondary);line-height:1.4}
+.verdict{background:linear-gradient(0deg,var(--surface-1),var(--surface-1));border:1px solid var(--line);border-left:3px solid var(--s1);border-radius:var(--radius);padding:18px 22px;margin:8px 0 18px}
+.verdict p{margin:6px 0;max-width:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin:14px 0}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.card h4{margin:0 0 6px;font-size:15px}
+.card p,.card li{font-size:14px}
+.chart{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px 12px;margin:16px 0;position:relative}
+.chart .ct{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.chart .ttl{font-weight:600;font-size:15px}
+.chart .cap{font-size:12.5px;color:var(--text-secondary);margin:2px 0 8px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .src{font-size:11.5px;color:var(--text-muted);margin-top:6px}
+.tbtn{background:transparent;border:1px solid var(--line);color:var(--text-secondary);border-radius:8px;font-size:12px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.tbtn:hover{color:var(--text-primary);border-color:#555}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--text-secondary);margin:2px 0 6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.legend i.dash{background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px)!important;height:2px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--text-secondary);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto}
+.dtable{display:none}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-good{color:var(--good)} .c-warn{color:var(--warning)} .c-ser{color:var(--serious)} .c-crit{color:var(--critical)} .c-neu{color:var(--text-secondary)}
+.tag{font-size:11px;color:var(--text-secondary);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-left:6px}
+.tip{position:fixed;pointer-events:none;background:#26272b;border:1px solid #3a3b40;border-radius:8px;padding:8px 10px;font-size:12.5px;color:var(--text-primary);z-index:50;max-width:280px;opacity:0;transition:opacity .08s;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.tip .tl{color:var(--text-secondary);font-size:11.5px;margin-bottom:2px}
+.tip .row{display:flex;gap:8px;align-items:center} .tip .sw{width:10px;height:3px;border-radius:2px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.watch{display:grid;grid-template-columns:120px 1fr;gap:0;border-top:1px solid var(--line)}
+.watch div{padding:10px 8px;border-bottom:1px solid var(--line);font-size:14px}
+.watch .d{color:var(--s1);font-weight:600;font-variant-numeric:tabular-nums}
+.foot{font-size:12.5px;color:var(--text-secondary)}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}nav.toc{display:none}h1{font-size:30px}.vs{grid-template-columns:1fr}}
+@media (forced-colors:active){.chart rect,.chart path{forced-color-adjust:auto}}
+</style>
+</head>
+<body>
+<div class="tip" id="tip"></div>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="brand">India Outlook 2027</div>
+  <a href="#answer">The short answer</a>
+  <a href="#sources">Who said what</a>
+  <a href="#growth">1. Growth</a>
+  <a href="#inflation">2. Inflation and the RBI</a>
+  <a href="#oil">3. Oil, rupee, external</a>
+  <a href="#fiscal">4. Fiscal and the Pay Commission</a>
+  <a href="#trade">5. Trade deals</a>
+  <a href="#consumer">6. Consumer and jobs</a>
+  <a href="#equities">7. Equities</a>
+  <a href="#debate">8. Bull vs bear</a>
+  <a href="#sectors">9. Sector read-through</a>
+  <a href="#watch">10. 2027 watch-list</a>
+  <a href="#notes">Notes and sources</a>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="kicker">India macro · synthesis of 7 reports · 20 Dec 2026</div>
+  <h1>India Outlook 2027 <span>· strong headline growth, an oil-and-inflation tax, and a market that got cheap</span></h1>
+  <p class="lede">India enters 2027 growing near 7% on official data, with inflation climbing toward the RBI's 6% ceiling, a central bank now hiking, and a rupee near 94-95 per dollar. The houses split on what sits under the headline: Morgan Stanley sees an earnings up-cycle and 16% Sensex upside; Bernstein and Systematix see policy-propped growth with weak tax and wage data underneath.</p>
+  <div class="meta">Built from Morgan Stanley (strategy + economics), Deutsche Bank, EY, Bernstein, Systematix and a trade-deal explainer, all dated Oct to Dec 2026. Every number below is as the named source reported it.</div>
+  <div class="tiles">
+    <div class="tile"><div class="l">Real GDP, Q2 FY27</div><div class="v">7.9%</div><div class="n">Official, new 2022-23 base. Systematix's adjusted read: 4.2-4.6%</div></div>
+    <div class="tile"><div class="l">CPI, Sep 2026</div><div class="v">5.5%</div><div class="n">8th straight monthly rise (EY). WPI 11.4%</div></div>
+    <div class="tile"><div class="l">Repo rate</div><div class="v">5.50%</div><div class="n">+25bp on 7 Oct, stance "calibrated tightening"</div></div>
+    <div class="tile"><div class="l">USD/INR</div><div class="v">~94.5</div><div class="n">DB expects weaker than 97 during 2027</div></div>
+    <div class="tile"><div class="l">Brent, 23 Oct</div><div class="v">$117</div><div class="n">RBI H2 FY27 baseline: $95</div></div>
+    <div class="tile"><div class="l">Sensex target, Dec-27</div><div class="v">95,000</div><div class="n">MS base case, +16% from 81,911</div></div>
+  </div>
+</header>
+
+<section id="answer">
+  <h2>The short answer</h2>
+  <div class="verdict">
+    <p><b>Growth:</b> every official forecaster (RBI 7.1%, World Bank 7.1%, IMF 7.0%) and Deutsche Bank expect FY27 real growth around 7%. Morgan Stanley's strategy team pencils 7.6%. Systematix argues the GDP deflator is understated and real growth is closer to 4-5%.</p>
+    <p><b>Inflation and rates:</b> a strong El Nino, a 13% monsoon shortfall and an oil shock from the Iran conflict pushed CPI to 5.5% (Sep) and WPI to 11.4%. The RBI hiked in October. DB expects 100bp of total tightening to a 6.25% repo by mid-2027; MS expects 6.00% by March 2027.</p>
+    <p><b>Money and markets:</b> the RBI has spent about $60bn of reserves and holds a forward short book above $200bn. FPIs put a net $4bn into Indian equities in a decade against roughly $300bn from domestic institutions (Bernstein). Valuations fell to a six-year low in October, which is why even the sceptics turned tactically positive.</p>
+    <p><b>The swing variable is crude.</b> Every house names it. Brent under $100 keeps MS's base case alive; above $100 for months gives you MS's bear case (Sensex 68,000), DB's weaker rupee and Bernstein's fiscal squeeze.</p>
+  </div>
+</section>
+
+<section id="sources">
+  <h2>Who said what</h2>
+  <p class="sub">Seven documents. Two are bullish on equities, two are cautious on the economy, three are mostly descriptive.</p>
+  <div class="tblwrap"><table>
+    <tr><th>Source</th><th>Date</th><th>What it is</th><th>Stance</th></tr>
+    <tr><td><b>Morgan Stanley</b> (Ridham Desai, Nayant Parekh)</td><td>15 Nov 2026</td><td>2027 India Equity Strategy Outlook, "India's 3D Engine Igniting?"</td><td><span class="chip c-good">Bullish equities</span></td></tr>
+    <tr><td><b>Morgan Stanley</b> (Upasana Chachra, Bani Gambhir)</td><td>15 Dec 2026</td><td>Ecoview: Eighth Pay Commission, sizing the macro impact</td><td><span class="chip c-neu">Neutral macro</span></td></tr>
+    <tr><td><b>Deutsche Bank</b> (Kaushik Das)</td><td>22 Oct 2026</td><td>India Special Report: Safeguarding Price and Financial Stability (4Q26 chartbook)</td><td><span class="chip c-warn">Growth fine, hawkish on rates and INR</span></td></tr>
+    <tr><td><b>EY India</b> (D.K. Srivastava)</td><td>Oct 2026</td><td>Economy Watch, 120th issue: monitoring macro-fiscal performance</td><td><span class="chip c-good">Resilient</span></td></tr>
+    <tr><td><b>Bernstein</b> (Venugopal Garre, Nikhil Arela)</td><td>14 Dec 2026</td><td>India Strategy: Letter to investors, a review of 2026</td><td><span class="chip c-warn">Neutral, tactically positive</span></td></tr>
+    <tr><td><b>Systematix</b> (Dhananjay Sinha, Shambhu Ghatak)</td><td>2 Dec 2026</td><td>Beneath the Surface: a closer look at Q2 FY27 GDP</td><td><span class="chip c-ser">Growth overstated</span></td></tr>
+    <tr><td><b>India's Trade Deals 2026</b> (explainer, no house named)</td><td>18 Dec 2026</td><td>Plain-English guide to the US, EU and Canada deals</td><td><span class="chip c-neu">Descriptive</span></td></tr>
+  </table></div>
+</section>
+
+<section id="growth">
+  <h2><span class="num">1</span>Growth: 7% on paper, and a fight over the deflator</h2>
+  <p>Q2 FY27 (Jul-Sep) real GDP grew <b>7.9%</b>, up from 7.8% in Q1; nominal GDP grew <b>12.5%</b>. Manufacturing GVA held at 9.3%, and utilities and construction accelerated. High-frequency data look solid: manufacturing and services PMIs hit 55.1 and 55.2 in September, IIP grew 8.0% in August, and bank credit grew 19.1% (EY).</p>
+  <div class="chart" id="c-gdp"></div>
+  <h3>Why Systematix does not believe the 7.9%</h3>
+  <ul>
+    <li><b>The deflator is too low.</b> Nominal 12.5% minus real 7.9% implies a 4.6% deflator, while CPI ran 4.9%, WPI 10.4% and PPI 10.2% in the quarter. A deflator of ~7.9%, consistent with past relationships, gives real growth of ~4.6%, or ~4.2% after stripping a base revision.</li>
+    <li><b>Domestic demand slowed.</b> Private consumption + government consumption + investment grew 6.6% in Q2 versus 7.9% in Q1 and an 8.8% peak in Q4 FY26. Government consumption shrank 0.9% in real terms. Net exports did much of the lifting.</li>
+    <li><b>Tax data disagree with GDP.</b> Net GST grew only 6.0% nominal; GST on imports grew 25.8% while domestic GST fell 0.5%. Tax buoyancy was 0.66 in Q2 and has stayed below 1 for three years.</li>
+    <li><b>The new base series changed the level.</b> Moving from the 2011-12 to the 2022-23 base cut Q1 FY26 nominal GDP by 7% and private consumption by 13.9%. On the old series, Q2 nominal growth would be just 5.4%.</li>
+  </ul>
+  <div class="chart" id="c-adj"></div>
+  <h3>Why Deutsche Bank and MS are comfortable</h3>
+  <p>DB thinks the economy's potential growth may have risen to <b>7.25-7.50%</b>, because growth held above 7% through an oil shock, a sub-normal monsoon and a fading GST base. DB expects nominal GDP growth above 11% in FY27 (11.1%) and FY28 (11.5%) after sub-9% in FY26, and sees India as a USD 7trn economy by 2030 and the third-largest economy by 2028. Morgan Stanley projects investment-to-GDP rising to 37.5% over five years, which it says supports mid-to-high-teens earnings growth. The IMF puts India's FY27-32 average at 6.9%.</p>
+</section>
+
+<section id="inflation">
+  <h2><span class="num">2</span>Inflation and the RBI: the easing cycle is over</h2>
+  <p>CPI rose for eight straight months to <b>5.5% in September</b>; core rose to 4.3%. WPI reached <b>11.4%</b>, its highest on the new base. MS's economists put latest headline CPI at 6.2% with food at 9%, and say ~61% of headline inflation comes from food and fuel. One-year-ahead household inflation expectations rose to <b>10%</b> from 8% before the war (DB).</p>
+  <div class="chart" id="c-cpi"></div>
+  <p>The MPC voted 6-0 for a 25bp hike to 5.50% on 7 October and four of six members moved the stance to "calibrated tightening". Governor Malhotra pointed to 37% of CPI items running above 4%. Two members (Nagesh Kumar, Ram Singh) backed the hike but wanted a neutral stance, arguing the shock is supply-driven. RBI raised its H2 FY27 crude assumption to $95 from $85; its rule of thumb says every 10% above baseline adds ~50bp to inflation and cuts ~15bp from growth.</p>
+  <div class="chart" id="c-repo"></div>
+  <div class="grid2">
+    <div class="card"><h4>Liquidity is draining (DB)</h4><p>RBI's rupee-support measures could pull INR 4.5-5.0trn out of the system. With ~INR 3trn of currency leakage to March 2027, the INR 10trn durable surplus at end-September could fall to INR 2trn or less (under 1% of NDTL). Short rates already trade above the repo.</p></div>
+    <div class="card"><h4>Bond yields</h4><p>The 10-year G-Sec averaged 7.06% in September, a 29-month high and 22bp above August (EY). Term-deposit rates held at 6.38%.</p></div>
+  </div>
+</section>
+
+<section id="oil">
+  <h2><span class="num">3</span>Oil, rupee and the external account</h2>
+  <p>India imports ~88% of its crude (Bernstein). The Iran conflict made 2026 a stress test: Bernstein's December work shows Nifty and crude moved almost as mirror images all year. Brent averaged $69 in FY26 and ~$94 in Apr-Sep 2026, then hit $117 on 23 October.</p>
+  <div class="chart" id="c-brent"></div>
+  <div class="grid2">
+    <div class="card"><h4>Current account</h4><p>The current account swung from a 0.6% of GDP surplus in Q4 FY26 to a 0.5% deficit in Q1 FY27 as merchandise imports hit a 15-quarter high of 23.4% of GDP (EY). DB expects the FY27 deficit above 1% of GDP versus 0.7% in FY26. Gulf workers' precautionary remittances pushed private transfers to 4.4% of GDP, the highest since FY10.</p></div>
+    <div class="card"><h4>Reserves and the rupee</h4><p>FX reserves fell about $60bn from a $786bn early-September peak (DB). RBI's forward short position is above $200bn (Bernstein), and gold revaluation flatters the headline reserve number. RBI measures pulled the rupee back to ~94.50/USD; DB expects it to weaken beyond 97 during 2027 unless the global backdrop improves.</p></div>
+    <div class="card"><h4>Exports are strong</h4><p>Merchandise exports grew 23.0% in September and 22.9% in Q2, the best since Q1 FY23, led by petroleum products, electronics and engineering. India's FY26 exports were a record $863.1bn ($441.8bn goods, $421.3bn services). The September trade deficit still widened to $30.2bn.</p></div>
+    <div class="card"><h4>Capital flows</h4><p>Net FDI was $13.8bn in Apr-Aug FY27 (up from $9.6bn); net FPI was an outflow of $3.7bn (EY). DB notes repatriation has sharply reduced net FDI since FY24, which used to fund the deficit.</p></div>
+  </div>
+</section>
+
+<section id="fiscal">
+  <h2><span class="num">4</span>Fiscal: FY27 holds, FY28 gets harder</h2>
+  <p>DB and MS both expect the Centre to hit its <b>4.3% of GDP</b> FY27 deficit target, helped by a record INR 2.9trn RBI dividend, an INR 1trn Economic Stabilisation Fund provision and possible capex trimming. Capex grew 18.2% in Apr-Aug while major subsidies grew 24.4% (EY). Capex is 3.3% of GDP so far in FY27 versus 2.1% in FY21 (MS).</p>
+  <p>The revenue side is the weak spot. Gross tax revenue grew only 6.5% in Apr-Aug against ~11% nominal GDP growth; indirect taxes fell 2.7%, GST fell 3.4% and excise fell 22.6% (EY). Systematix's Q2 split shows the problem clearly.</p>
+  <div class="chart" id="c-tax"></div>
+  <h3>The Eighth Pay Commission is the FY28 swing factor</h3>
+  <ul>
+    <li>Report due by early <b>May 2027</b>; revision likely retrospective from <b>1 Jan 2026</b>. Covers ~4.85mn central employees and ~6.87mn pensioners (MS).</li>
+    <li>MS sensitivity: a 10% raise costs ~0.2% of GDP a year in higher pay plus ~0.3% in arrears (18 months), so ~0.5% of GDP in total. A 20% raise lifts the annualised hit to 0.8-1.0% of GDP. DB says at least INR 3trn.</li>
+    <li>MS expects the Centre to <b>hold the FY28 deficit at 4.3%</b> and absorb 20-30bp through tax buoyancy, flat capex-to-GDP and lower subsidies. Debt target: 50% (plus or minus 1%) of GDP by FY31, which needs the deficit at ~4% by then.</li>
+    <li>Bernstein's stress test: crude near $100 lifts the FY27 deficit to ~4.7%; holding 4.3% would need ~10% less capex. Capex has been India's main growth engine, so the fiscal squeeze and the growth debate are the same debate.</li>
+    <li>The World Bank puts the general government deficit at 7.4% of GDP in FY27 and sees public debt falling below 80% by FY29. States ran 3.3% in FY26 budgets.</li>
+  </ul>
+</section>
+
+<section id="trade">
+  <h2><span class="num">5</span>Trade deals: a big December, benefits mostly in 2027</h2>
+  <p>In one week India concluded talks with Canada (12-13 Dec), announced a substantially concluded interim deal with the US (14 Dec) and signed the EU deal in Brussels (16 Dec). None of the three is in force yet.</p>
+  <div class="tblwrap"><table>
+    <tr><th>Partner</th><th>Status (18 Dec 2026)</th><th>What India gets</th><th>What India gives</th></tr>
+    <tr><td><b>United States</b></td><td><span class="chip c-warn">Interim deal, legal text pending</span></td><td>17% tariff expected (not fixed); ~1,850 lines (~$16bn) exempt; generics stay at zero; auto-parts quota avoids extra s.232 duty on ~$3bn</td><td>Cuts on US industrial and many farm goods; intent to buy $500bn of US goods over 5 years (soft)</td></tr>
+    <tr><td><b>European Union</b></td><td><span class="chip c-good">Signed 16 Dec</span></td><td>Preferential access on ~97% of lines (99.5% of value); 90.7% duty-free on day one; 144 services sub-sectors</td><td>Cars 110% to 10% inside a 250,000 quota; wine 150% to 20-30%; machinery up to 44% to 0%</td></tr>
+    <tr><td><b>Canada</b></td><td><span class="chip c-warn">Concluded, signing in 2027</span></td><td>Zero tax on 97.77% of lines; 111 services sectors</td><td>Access on 84% of lines with up to 10-year phase-ins; potash duty to zero</td></tr>
+    <tr><td>UK, UAE, Australia, EFTA, Oman, NZ</td><td><span class="chip c-good">In force</span></td><td colspan="2">Australia exports rose from ~$4bn (FY21) to $7.28bn (FY26); UAE took $37.4bn in FY26</td></tr>
+  </table></div>
+  <div class="vs">
+    <div class="card"><h4>Likely winners</h4><p>Textiles and clothing (the clearest), gems and jewellery, leather and footwear, seafood, auto parts, generic pharma, and chemicals (zero EU duty on 97.5% of India's chemical exports).</p></div>
+    <div class="card"><h4>More competition at home</h4><p>European cars inside the quota, wine, spirits and beer, imported machinery and some chemicals and medicines. Dairy, cereals, poultry and GM foods stay protected.</p></div>
+  </div>
+  <h3>The sceptic's view (Bernstein)</h3>
+  <p>The US 17% is a <b>relative</b> gain, not a cut: before 2025 most Indian goods paid ~2-3% in the US. The February US Supreme Court ruling against IEEPA tariffs gave China roughly 5 points of relative relief and narrowed India's edge. On the EU, India already exported $75bn+ at ~3.5% average tariffs while EU goods faced ~14% in India, so India had more to give than to gain. EY's angle: India's goods surplus with the US shrank from $11.37bn (2021) to $4.73bn (2025), while China accounts for 24.6% of India's merchandise deficit.</p>
+</section>
+
+<section id="consumer">
+  <h2><span class="num">6</span>Consumer and jobs: urban up, rural squeezed</h2>
+  <div class="grid2">
+    <div class="card"><h4>Supports</h4><ul>
+      <li>FADA retail vehicle sales +31.8% in September (best-ever September), partly on a low pre-GST 2.0 base; 2W +33.1%, PVs +32.1%.</li>
+      <li>Pay Commission arrears historically pulled forward cars and durables: PV growth went from 7.5% (FY16) to 9.3% (FY17), 2W from 3% to 6.9% (MS).</li>
+      <li>Listed-company employee costs +10.1% YoY in the Sep-26 quarter vs 8% a year earlier (MS).</li>
+      <li>MS economics expects private consumption at 7.5% in FY28-29.</li>
+    </ul></div>
+    <div class="card"><h4>Drags</h4><ul>
+      <li>Rural wages +3% against ~6.6% rural inflation; foodgrain output fell 6.3% in Q2 (Systematix).</li>
+      <li>Rural employment allocation cut ~23% in the move to VB-G RAM G; fertiliser subsidy cut 17.6%.</li>
+      <li>Tax cuts went mostly to richer households, so the spending showed up in luxury goods and imports rather than mass consumption (Systematix).</li>
+      <li>Bernstein calls the ~$20bn GST 2.0 transfer a one-off; part of the boom was pull-forward. Manufacturing capacity use has sat near 75% for years.</li>
+    </ul></div>
+  </div>
+  <p>The two houses read wage data differently: MS cites 10.1% growth in listed-company employee costs; Systematix cites 7% for BSE 500 salary spend. Both imply only modest real wage gains once urban inflation (~4.4%) comes off.</p>
+</section>
+
+<section id="equities">
+  <h2><span class="num">7</span>Equities: cheap against its own history, not against the world</h2>
+  <p>Morgan Stanley's base case (50% probability) puts the Sensex at <b>95,000 by December 2027</b>, 16% above 81,911 (12 Nov), at 23x trailing earnings against a 25-year average of 22x. It projects Sensex EPS growth of 18.5% (FY27), 19.4% (FY28) and 16.4% (FY29). The base case needs Brent under $100, a signed India-US deal, steady global growth and an orderly IPO calendar.</p>
+  <div class="chart" id="c-sensex"></div>
+  <div class="grid2">
+    <div class="card"><h4>Why MS likes it</h4><ul>
+      <li>Relative P/B to EM near all-time lows; FPI positioning the lowest in history; MS's sentiment indicator in the "buy" zone.</li>
+      <li>Earnings cycle turning: private capex, bank strength, a lower oil share of GDP, rising services exports.</li>
+      <li>~130mn Indians now own equities, which MS argues makes policymakers care about the market.</li>
+    </ul></div>
+    <div class="card"><h4>Why Bernstein stays neutral</h4><ul>
+      <li>Nifty earnings grew only 5-6% in FY26; FY27 estimates fell ~3% by June. Q2 Nifty earnings jumped 20% on a low base, tax cuts and a temporary OMC rebound.</li>
+      <li>OMCs lost ~$2bn in the June quarter and the government absorbed another $8-10bn; excluding them flatters "aggregate" profit.</li>
+      <li>At ~20x forward, India is still one of the most expensive markets. Bernstein turned tactically positive in October when forward P/E fell below 17x, a six-year low, but says "there isn't" a positive macro thesis.</li>
+    </ul></div>
+  </div>
+  <div class="chart" id="c-flows"></div>
+  <h3>Morgan Stanley's sector tilts</h3>
+  <div class="chart" id="c-sectors"></div>
+  <p>MS's focus list: Hyundai Motor India, Lenskart, Trent, Tata Consumer, Bajaj Finance, HDFC Bank, ICICI Bank, UltraTech Cement, Godrej Properties, Adani Power. MS calls IT services a possible "dark horse" as companies build AI applications. Bernstein also defends IT ("bullish on IT not despite AI, but because of it"), though it admits that call did not work in 2026.</p>
+  <h3>AI: real, narrow and already priced (Bernstein)</h3>
+  <p>Adding 10-15GW of data-centre capacity over a decade needs $300-450bn of investment. 17 perceived AI-infrastructure stocks added ~$50bn of market cap in a year, against a steady-state earnings pool for domestic suppliers of only ~$1.5bn a year. Indian users may eventually pay $16-20bn a year to overseas AI platforms. Bernstein also rejects the idea of India as a hedge against an AI sell-off: India kept seeing FPI outflows even as Korea and Taiwan sold off.</p>
+</section>
+
+<section id="debate">
+  <h2><span class="num">8</span>Bull vs bear, side by side</h2>
+  <div class="tblwrap"><table>
+    <tr><th>Question</th><th>Constructive camp (MS, DB, EY)</th><th>Sceptical camp (Bernstein, Systematix)</th></tr>
+    <tr><td>Is 7% growth real?</td><td>Yes. Potential growth may be 7.25-7.5% (DB); IMF, RBI, World Bank all ~7%.</td><td>Partly. Deflator understated; adjusted real growth ~4.2-4.6% (Systematix). Growth leaned on stimulus and base effects (Bernstein).</td></tr>
+    <tr><td>What drives earnings?</td><td>Private capex, banks, discretionary consumption; 18% Sensex EPS CAGR to FY29 (MS).</td><td>Upgrades never arrived in 2026; capacity use stuck at ~75%; policy-supported profits deserve a lower multiple.</td></tr>
+    <tr><td>Rates</td><td>Hikes are a response to strong growth plus supply shocks; MS still sees "positive liquidity".</td><td>Higher rates weigh on credit demand and household leverage (Systematix).</td></tr>
+    <tr><td>Fiscal room</td><td>FY27 target met; FY28 held at 4.3% despite pay award (MS).</td><td>Weak tax buoyancy; capex has to give if crude stays high (Bernstein).</td></tr>
+    <tr><td>Foreign money</td><td>Record-low positioning is fuel for a rebound (MS).</td><td>FPIs will "trade" India, not allocate structurally, without better earnings and a steadier rupee (Bernstein).</td></tr>
+  </table></div>
+  <p><b>Where all seven agree:</b> crude decides most of 2027; inflation is higher than a year ago; FY28 fiscal arithmetic is tight; and the trade deals help only once they are in force, mostly from 2027.</p>
+</section>
+
+<section id="sectors">
+  <h2><span class="num">9</span>Sector read-through</h2>
+  <p class="sub">How the macro view lines up with the nine sector reports behind it. Each report's numbers also went into a sector playbook in the local research library.</p>
+  <div class="tblwrap"><table>
+    <tr><th>Sector</th><th>Macro link</th><th>Sector report read</th><th>Sector playbook</th></tr>
+    <tr><td>Two-wheelers</td><td>GST 2.0 base fades from 2HFY27; Pay Commission arrears support FY28-29; rural wages weak</td><td>Ashika 2W thematic (29 Nov)</td><td>auto_oem</td></tr>
+    <tr><td>T&amp;D equipment</td><td>MS overweight Industrials; record 270GW peak demand; data-centre build-out</td><td>360 ONE HV equipment (10 Oct)</td><td>power_transmission</td></tr>
+    <tr><td>Defence</td><td>Bernstein lists defence among the few globally relevant new industries; capex under fiscal pressure</td><td>DAM Capital meet (7 Oct), Systematix defence electronics (22 Oct)</td><td>defence_railways_psu</td></tr>
+    <tr><td>Battery chemicals</td><td>EU deal zero duty on chemicals; US FEOC rules from 2027; INR weakness helps exporters</td><td>360 ONE battery chemicals (7 Dec), Antique Neogen IC (19 Oct)</td><td>specialty_chem</td></tr>
+    <tr><td>Solar manufacturing</td><td>US AD/CVD of 249% closes exports; MS underweight Utilities on valuation</td><td>YES Sec solar (18 Nov)</td><td>power_generation</td></tr>
+    <tr><td>Brokers</td><td>Domestic flows ($300bn in a decade) keep valuations up; MTF book at Rs 1.52 lakh crore is rate-sensitive</td><td>PhillipCapital broking IC (30 Sep)</td><td>broker</td></tr>
+    <tr><td>Consumer staples</td><td>MS equal-weight staples, prefers cyclical consumption; food inflation 9%</td><td>Systematix channel checks (17 Dec)</td><td>fmcg</td></tr>
+  </table></div>
+</section>
+
+<section id="watch">
+  <h2><span class="num">10</span>The 2027 watch-list</h2>
+  <div class="watch">
+    <div class="d">Dec 2026</div><div>RBI MPC: DB expects another 25bp hike to 5.75%; EY says a hike "cannot be ruled out".</div>
+    <div class="d">5 Jan 2027</div><div>US Section 301 comments due on India's tariff rate (17% if a deal, up to 25% otherwise); hearings from 25 Jan.</div>
+    <div class="d">1 Feb 2027</div><div>Union Budget: FY28 deficit target (MS expects 4.3%), capex growth, Pay Commission provisioning.</div>
+    <div class="d">End Feb 2027</div><div>Q3 FY27 GDP: does the deflator gap widen or close?</div>
+    <div class="d">1H 2027</div><div>DB's further 50bp of hikes to 6.25%; durable liquidity surplus heading below 1% of NDTL.</div>
+    <div class="d">May 2027</div><div>Eighth Pay Commission report: size of the raise and arrears schedule.</div>
+    <div class="d">2027</div><div>EU FTA entry into force; Canada signing; US final legal text. Rupee versus DB's 97/USD marker.</div>
+    <div class="d">Always</div><div>Brent: under $75 is MS's bull case, over $100 for months is its bear case, over $120 is a named risk. Each 10% above RBI's $95 baseline costs ~50bp of inflation and ~15bp of growth.</div>
+  </div>
+</section>
+
+<section id="notes">
+  <h2>Notes and sources</h2>
+  <ul class="foot">
+    <li>Text was extracted from the PDFs with pdftotext. Where a table did not extract cleanly, the page uses only numbers also stated in the prose. Morgan Stanley's strategy team (7.6% FY27 GDP, 5.3% avg CPI) and its economics team (CPI 4.8% in FY28) publish different macro numbers; both are shown as reported.</li>
+    <li>The trade-deal explainer names no publisher. It says its facts were re-checked on 18 Dec 2026 against PIB, the European Commission and news reports.</li>
+    <li>Systematix's adjusted growth figures are its own counterfactual, not official data.</li>
+    <li>This page summarises third-party research. It is not investment advice.</li>
+    <li>The source PDFs and sector playbooks stay in the local research library and are not part of this public release.</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script>
+const C = {s1:'#338ced',s2:'#e76624',s3:'#00a888',s4:'#d28e05',txt:'#efefef',txt2:'#9c9c9c',grid:'#2a2a2a',surf:'#191919',neg:'#eb6263'};
+const tip = document.getElementById('tip');
+function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1; const x = Math.min(e.clientX + 14, innerWidth - 300); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }
+function hideTip(){ tip.style.opacity = 0; }
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){ const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+function txt(parent, x, y, s, a){ const t = el('text', Object.assign({x, y, fill: C.txt2, 'font-size': 12}, a || {}), parent); t.textContent = s; return t; }
+function fmt(v, u){ return (u === '$' ? '$' : '') + (Math.abs(v) >= 1000 ? v.toLocaleString('en-IN') : v) + (u === '%' ? '%' : u === 'bp' ? 'bp' : u === 'x' ? 'x' : ''); }
+
+function shell(id, cfg){
+  const box = document.getElementById(id);
+  box.innerHTML = `<div class="ct"><div><div class="ttl">${cfg.title}</div><div class="cap">${cfg.caption || ''}</div></div><button class="tbtn" aria-expanded="false">Table view</button></div>${cfg.legend ? '<div class="legend">' + cfg.legend.map(l => `<span><i class="${l.dash ? 'dash' : ''}" style="background:${l.c};color:${l.c}"></i>${l.n}</span>`).join('') + '</div>' : ''}<div class="plot"></div><div class="dtable tblwrap"></div><div class="src">${cfg.source || ''}</div>`;
+  const btn = box.querySelector('.tbtn'), tb = box.querySelector('.dtable');
+  tb.innerHTML = '<table><tr>' + cfg.table.head.map((h, i) => `<th class="${i ? 'r' : ''}">${h}</th>`).join('') + '</tr>' + cfg.table.rows.map(r => '<tr>' + r.map((c, i) => `<td class="${i ? 'r' : ''}">${c}</td>`).join('') + '</tr>').join('') + '</table>';
+  btn.onclick = () => { const on = tb.style.display === 'block'; tb.style.display = on ? 'none' : 'block'; btn.setAttribute('aria-expanded', !on); btn.textContent = on ? 'Table view' : 'Hide table'; };
+  return box.querySelector('.plot');
+}
+
+// Horizontal bar chart (single series), negatives allowed, optional reference lines
+function hbar(id, cfg){
+  const plot = shell(id, Object.assign({table: {head: ['Item', cfg.unitLabel || 'Value'], rows: cfg.rows.map(r => [r.label, fmt(r.v, cfg.unit)])}}, cfg));
+  const W = 720, L = cfg.labelW || 210, R = 70, rowH = 34, T = 10, H = T + cfg.rows.length * rowH + 26;
+  const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': cfg.title}, plot);
+  const [lo, hi] = cfg.domain; const x = v => L + (v - lo) / (hi - lo) * (W - L - R);
+  (cfg.ticks || []).forEach(t => { el('line', {x1: x(t), x2: x(t), y1: T - 4, y2: H - 22, stroke: C.grid, 'stroke-width': 1}, svg); txt(svg, x(t), H - 6, fmt(t, cfg.unit), {'text-anchor': 'middle', 'font-size': 11}); });
+  if (lo < 0) el('line', {x1: x(0), x2: x(0), y1: T - 4, y2: H - 22, stroke: '#555', 'stroke-width': 1}, svg);
+  cfg.rows.forEach((r, i) => {
+    const y = T + i * rowH, bh = 16, cy = y + (rowH - bh) / 2;
+    txt(svg, L - 12, y + rowH / 2 + 4, r.label, {'text-anchor': 'end', fill: r.em ? C.txt : C.txt2, 'font-weight': r.em ? 600 : 400});
+    const x0 = x(Math.max(lo, 0)), x1 = x(r.v), rr = 4, col = r.c || cfg.color || C.s1;
+    let d;
+    if (r.v >= 0){ const w = Math.max(x1 - x0, 1); d = `M${x0},${cy} h${Math.max(w - rr, 0)} a${rr},${rr} 0 0 1 ${rr},${rr} v${bh - 2 * rr} a${rr},${rr} 0 0 1 -${rr},${rr} h-${Math.max(w - rr, 0)} z`; }
+    else { const w = x0 - x1; d = `M${x0},${cy} h-${Math.max(w - rr, 0)} a${rr},${rr} 0 0 0 -${rr},${rr} v${bh - 2 * rr} a${rr},${rr} 0 0 0 ${rr},${rr} h${Math.max(w - rr, 0)} z`; }
+    el('path', {d, fill: col, opacity: r.fade ? 0.55 : 1}, svg);
+    txt(svg, r.v >= 0 ? x1 + 6 : x1 - 6, y + rowH / 2 + 4, r.vl || fmt(r.v, cfg.unit), {'text-anchor': r.v >= 0 ? 'start' : 'end', fill: C.txt, 'font-size': 12, 'font-weight': 600});
+    const hit = el('rect', {x: 0, y, width: W, height: rowH, fill: 'transparent'}, svg);
+    hit.addEventListener('mousemove', e => showTip(e, `<div class="tl">${r.label}</div><b>${r.vl || fmt(r.v, cfg.unit)}</b>${r.note ? '<div class="tl" style="margin-top:4px">' + r.note + '</div>' : ''}`));
+    hit.addEventListener('mouseleave', hideTip);
+  });
+  (cfg.refs || []).forEach(rf => { el('line', {x1: x(rf.v), x2: x(rf.v), y1: T - 6, y2: H - 22, stroke: rf.c || C.txt2, 'stroke-width': 1.5, 'stroke-dasharray': '4 4'}, svg); txt(svg, x(rf.v) + 4, T + 2, rf.label, {fill: rf.c || C.txt2, 'font-size': 11}); });
+}
+
+// Line chart over categories with multiple series; dashed segments for forecasts; crosshair tooltip
+function line(id, cfg){
+  const cats = cfg.cats;
+  const rows = cats.map((c, i) => [c].concat(cfg.series.map(s => s.pts[i] == null ? '' : fmt(s.pts[i], cfg.unit))));
+  const plot = shell(id, Object.assign({table: {head: ['Period'].concat(cfg.series.map(s => s.name)), rows}}, cfg));
+  const W = 720, L = 46, R = 120, T = 14, B = 30, H = cfg.h || 280;
+  const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': cfg.title}, plot);
+  const [lo, hi] = cfg.domain; const x = i => L + i / (cats.length - 1) * (W - L - R); const y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  cfg.ticks.forEach(t => { el('line', {x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: C.grid}, svg); txt(svg, L - 8, y(t) + 4, fmt(t, cfg.unit), {'text-anchor': 'end', 'font-size': 11}); });
+  cats.forEach((c, i) => { if (!cfg.skipLabel || i % cfg.skipLabel === 0 || i === cats.length - 1) txt(svg, x(i), H - 8, c, {'text-anchor': 'middle', 'font-size': 11}); });
+  (cfg.refs || []).forEach(rf => { el('line', {x1: L, x2: W - R, y1: y(rf.v), y2: y(rf.v), stroke: rf.c, 'stroke-width': 1.2, 'stroke-dasharray': '2 4'}, svg); txt(svg, W - R + 6, y(rf.v) + 4, rf.label, {fill: rf.c, 'font-size': 11}); });
+  cfg.series.forEach(s => {
+    for (let i = 1; i < s.pts.length; i++){
+      if (s.pts[i] == null || s.pts[i - 1] == null) continue;
+      const dashed = s.fc && s.fc[i];
+      const d = s.step ? `M${x(i - 1)},${y(s.pts[i - 1])} H${x(i)} V${y(s.pts[i])}` : `M${x(i - 1)},${y(s.pts[i - 1])} L${x(i)},${y(s.pts[i])}`;
+      el('path', {d, fill: 'none', stroke: s.c, 'stroke-width': 2, 'stroke-dasharray': dashed ? '6 5' : 'none', 'stroke-linecap': 'round'}, svg);
+    }
+    s.pts.forEach((v, i) => { if (v != null && (!s.step || s.dots)) el('circle', {cx: x(i), cy: y(v), r: 4.5, fill: s.c, stroke: C.surf, 'stroke-width': 2}, svg); });
+    const li = s.pts.map((v, i) => v == null ? -1 : i).filter(i => i >= 0).pop();
+    txt(svg, x(li) + 8, y(s.pts[li]) + 4 + (s.labelDy || 0), s.name + ' ' + fmt(s.pts[li], cfg.unit), {fill: C.txt, 'font-size': 11.5, 'font-weight': 600});
+  });
+  const cross = el('line', {y1: T, y2: H - B, stroke: '#666', 'stroke-width': 1, opacity: 0}, svg);
+  const hit = el('rect', {x: L, y: T, width: W - L - R, height: H - T - B, fill: 'transparent'}, svg);
+  hit.addEventListener('mousemove', e => {
+    const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width * W; const i = Math.max(0, Math.min(cats.length - 1, Math.round((px - L) / (W - L - R) * (cats.length - 1))));
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('opacity', 1);
+    const lines = cfg.series.filter(s => s.pts[i] != null).map(s => `<div class="row"><span class="sw" style="background:${s.c}"></span>${s.name}: <b>${fmt(s.pts[i], cfg.unit)}</b>${s.fc && s.fc[i] ? ' <span class="tl">(forecast)</span>' : ''}</div>`).join('');
+    showTip(e, `<div class="tl">${cats[i]}</div>${lines || '<span class="tl">no data</span>'}${cfg.notes && cfg.notes[i] ? '<div class="tl" style="margin-top:4px">' + cfg.notes[i] + '</div>' : ''}`);
+  });
+  hit.addEventListener('mouseleave', () => { cross.setAttribute('opacity', 0); hideTip(); });
+}
+
+hbar('c-gdp', {
+  title: 'FY27 real GDP growth forecasts', caption: 'Official forecasters cluster at 7.0-7.1%. Deutsche Bank says "7%+" without a point estimate in its text.',
+  unit: '%', domain: [0, 8.5], ticks: [0, 2, 4, 6, 8],
+  rows: [
+    {label: 'Morgan Stanley (strategy)', v: 7.6, note: 'MS 2027 strategy outlook, 15 Nov 2026'},
+    {label: 'RBI', v: 7.1, note: 'October 2026 policy (via EY)'},
+    {label: 'World Bank', v: 7.1, note: 'Raised from 6.6% in April 2026'},
+    {label: 'IMF', v: 7.0, note: 'October 2026 WEO; also 7.0% for FY28'}
+  ],
+  source: 'Source: Morgan Stanley; EY Economy Watch (Oct 2026) citing RBI, World Bank, IMF.'
+});
+hbar('c-adj', {
+  title: 'Q2 FY27 real GDP: official vs Systematix adjustments', caption: 'Same nominal growth (12.5%), different deflators.',
+  unit: '%', domain: [0, 8.5], ticks: [0, 2, 4, 6, 8], labelW: 250,
+  rows: [
+    {label: 'Official (deflator 4.6%)', v: 7.9, em: true, note: 'MoSPI, 2022-23 base'},
+    {label: 'Counterfactual deflator 7.9%', v: 4.6, fade: true, note: 'Systematix, based on CPI/WPI/PPI relationships'},
+    {label: 'Same, ex base revision', v: 4.2, fade: true, note: 'Removes ~37bp downward revision to Q2 FY26 base'}
+  ],
+  source: 'Source: Systematix, "Beneath the Surface", 2 Dec 2026.'
+});
+line('c-cpi', {
+  title: 'CPI inflation by quarter, FY27 (% YoY)', caption: 'Solid = actual, dashed = RBI projection. The 6% line is the top of the RBI tolerance band.',
+  unit: '%', domain: [2, 7], ticks: [2, 3, 4, 5, 6, 7], cats: ['Q1 FY27', 'Q2 FY27', 'Q3 FY27E', 'Q4 FY27E'],
+  series: [{name: 'CPI', c: C.s1, pts: [3.9, 4.9, 6.0, 5.7], fc: [0, 0, 1, 1]}],
+  refs: [{v: 6, c: '#dc3c3d', label: 'Upper band 6%'}, {v: 4, c: C.txt2, label: 'Target 4%'}],
+  notes: ['Actual (EY)', 'Actual (EY); Sep alone 5.5%', 'RBI projection; DB sees 6.0% for Oct-Dec', 'RBI projection'],
+  source: 'Source: EY Economy Watch (Oct 2026); RBI projections as cited by EY. DB: FY27 avg 5.0%, FY28 4.7%.'
+});
+line('c-repo', {
+  title: 'Repo rate path: actual and two forecasts (%)', caption: 'DB expects 100bp of total tightening; MS expects 6.00% by end-FY27.',
+  unit: '%', domain: [5, 6.5], ticks: [5, 5.5, 6, 6.5], cats: ['Sep-26', 'Oct-26', 'Dec-26', 'Mar-27', 'Jun-27'], h: 250,
+  legend: [{n: 'Actual', c: C.txt}, {n: 'Deutsche Bank', c: C.s1, dash: true}, {n: 'Morgan Stanley', c: C.s2, dash: true}],
+  series: [
+    {name: 'Actual', c: '#bdbdbd', pts: [5.25, 5.5, null, null, null], step: true, dots: true, labelDy: 18},
+    {name: 'DB', c: C.s1, pts: [null, 5.5, 5.75, 6.0, 6.25], fc: [0, 0, 1, 1, 1], step: true, dots: true},
+    {name: 'MS', c: C.s2, pts: [null, 5.5, null, 6.0, null], fc: [0, 0, 0, 1, 0], step: false, dots: true, labelDy: 16}
+  ],
+  notes: ['', 'Hike of 25bp on 7 Oct', 'DB: +25bp in December', 'MS: 6.00% at FY27 year-end; DB path interpolated', 'DB: another 50bp across 1H 2027'],
+  source: 'Source: EY; Deutsche Bank (22 Oct 2026); Morgan Stanley strategy (15 Nov 2026). DB\'s March point sits between its Dec and 1H27 calls.'
+});
+hbar('c-brent', {
+  title: 'Brent crude, USD per barrel', caption: 'The dashed lines mark RBI\'s H2 FY27 baseline and the level MS treats as its bear trigger.',
+  unit: '$', domain: [0, 130], ticks: [0, 25, 50, 75, 100, 125], labelW: 200,
+  rows: [
+    {label: 'FY26 average', v: 69.0, note: 'Deutsche Bank table'},
+    {label: 'Apr-Sep 2026 average', v: 93.9, note: 'Deutsche Bank table'},
+    {label: 'Sep 2026 average', v: 102.3, note: 'Avg of Brent, WTI, Dubai (EY)'},
+    {label: '23 Oct 2026', v: 117, em: true, note: 'Brent spot as Middle East tensions rose (EY)'}
+  ],
+  refs: [{v: 95, label: 'RBI $95', c: C.txt2}, {v: 100, label: '', c: '#dc3c3d'}],
+  source: 'Source: Deutsche Bank, EY. MS bear case: Brent above $100 for several months; named risk above $120.'
+});
+hbar('c-tax', {
+  title: 'Centre\'s tax growth vs nominal GDP, Q2 FY27 (% YoY)', caption: 'Only corporate tax outgrew the economy. Net tax revenue fell.',
+  unit: '%', domain: [-12, 25], ticks: [-10, -5, 0, 5, 10, 15, 20, 25], labelW: 210,
+  rows: [
+    {label: 'Corporate tax', v: 22.1},
+    {label: 'Gross tax collection', v: 8.3},
+    {label: 'Income tax', v: 6.6},
+    {label: 'Indirect taxes', v: -0.6, c: C.neg},
+    {label: 'Net tax revenue', v: -7.2, c: C.neg, note: 'After 34% devolution to states'}
+  ],
+  refs: [{v: 12.5, label: 'Nominal GDP 12.5%', c: C.s4}],
+  source: 'Source: Systematix (CGA data). Tax buoyancy 0.66 in Q2, 0.54 in H1 FY27.'
+});
+hbar('c-sensex', {
+  title: 'Morgan Stanley Sensex scenarios for December 2027', caption: 'Probability-weighted outcome: 90,750.',
+  unit: '', domain: [0, 115000], ticks: [0, 25000, 50000, 75000, 100000], labelW: 210,
+  rows: [
+    {label: 'Bear (20%)', v: 68000, vl: '68,000 (-17%)', c: C.neg, note: 'Oil above $100 for months, RBI tightens, global slowdown; EPS CAGR 15.8%'},
+    {label: 'Sensex, 12 Nov 2026', v: 81911, vl: '81,911', c: '#8a8a8a'},
+    {label: 'Base (50%)', v: 95000, vl: '95,000 (+16%)', em: true, note: 'Brent under $100, India-US deal, 75bp more hikes; EPS CAGR 18.1%'},
+    {label: 'Bull (30%)', v: 105000, vl: '105,000 (+28%)', c: C.s3, note: 'Oil under $75, LTCG to zero, AI trade pauses; EPS CAGR 20.3%'}
+  ],
+  source: 'Source: Morgan Stanley, 2027 India Equity Strategy Outlook (15 Nov 2026).'
+});
+hbar('c-flows', {
+  title: 'Who bought Indian equities over the last decade (USD bn, net)', caption: 'Domestic institutions outbought foreigners about 75 to 1.',
+  unit: '$', domain: [0, 330], ticks: [0, 100, 200, 300], labelW: 210,
+  rows: [
+    {label: 'Domestic institutions', v: 300, vl: '~$300bn', em: true},
+    {label: 'Foreign institutions', v: 4, vl: '$4bn', c: C.s2, note: 'And ~$40bn withdrawn over the past two years'}
+  ],
+  source: 'Source: Bernstein, "When Will FIIs Return?" (Sep 2026), cited in its 14 Dec letter.'
+});
+hbar('c-sectors', {
+  title: 'Morgan Stanley sector positions vs MSCI India (bp)', caption: 'Domestic cyclicals over defensives and global cyclicals.',
+  unit: 'bp', domain: [-430, 350], ticks: [-300, -200, -100, 0, 100, 200, 300], labelW: 190,
+  rows: [
+    {label: 'Consumer Discretionary', v: 300}, {label: 'Industrials', v: 300}, {label: 'Financials', v: 200},
+    {label: 'Comm Services', v: 0, vl: '0'}, {label: 'Consumer Staples', v: 0, vl: '0'}, {label: 'Technology', v: 0, vl: '0'},
+    {label: 'Utilities', v: -100, c: C.neg}, {label: 'Energy', v: -200, c: C.neg}, {label: 'Healthcare', v: -200, c: C.neg}, {label: 'Materials', v: -300, c: C.neg}
+  ],
+  source: 'Source: Morgan Stanley model portfolio (15 Nov 2026).'
+});
+
+// active TOC link on scroll
+const links = [...document.querySelectorAll('nav.toc a')];
+const obs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id)); } }), {rootMargin: '-30% 0px -60% 0px'});
+document.querySelectorAll('section[id]').forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
